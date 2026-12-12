@@ -1,14 +1,27 @@
-\section*{Reversible interpolation by splitting even and odd powers}
+\section*{A PhaseProduct tree for the arithmetic in order finding}
 
-I write a degree-seven polynomial as $F(x)=E(x^2)+xO(x^2)$.
-A common sequence of reversible row operations evaluates both cubics.
-After adding a multiple of the odd part to the even part, a second
-addition with twice the opposite coefficient gives the other sign.
-Homogeneous evaluation handles the reciprocal points.
+A single order-finding circuit uses PhaseProduct on inputs of very
+different lengths. A split that works well on a large multiplication
+can make a small Fourier product more expensive. I optimized one
+shared recursion tree against the multiplicities of these calls.
 
-The eight-way table uses 167 scaled additions. The five-way table
-uses 52. The comparison is ssenge's ForShor PR 354, with 200 and 52
-additions at the same widths. Both policies use 286 leaf calls and
-54340 rotations. At a first-level width of 275 bits, the difference of
-33 additions on three operands saves $33\cdot 3\cdot 4\cdot274 =
-108504$ T gates while keeping the same qubit count and rotation budget.
+The construction builds on ssenge's public PhaseProduct policy
+(ForShor PR 332) and the order-finding design in PR 345. It reuses
+five reversible evaluation programs, changes where they apply, and
+adds reversible shift pairs to selected programs. The pairs restore
+the operand. Their intermediate widths enter the exact resource
+calculation, so the cost of a wider workspace is included.
+
+The tree starts with a six-way split. Each of its eleven evaluation
+points has an independent subtree. Each child receives the signed
+width required at its own point. When a split fails to reduce the
+width, the standard lowering uses the signed product directly.
+For example, a low limb shifted left by 31 bits and back requires
+38 bits at a 38-bit input, so this split stops. At a 2348-bit input
+the same program uses a 423-bit workspace per limb and splits
+into eleven products with widths ranging from 392 to 402 bits.
+
+The search keeps alternatives at different peak workspace budgets
+and evaluates the resulting designs by the full-run score.
+This policy is the PhaseProduct input to that design. Its isolated
+PhaseProduct score was not the search objective.
