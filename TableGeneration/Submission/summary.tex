@@ -1,27 +1,27 @@
-\section*{A PhaseProduct tree for the arithmetic in order finding}
+\section*{Shared recursion for semiclassical order finding}
 
-A single order-finding circuit uses PhaseProduct on inputs of very
-different lengths. A split that works well on a large multiplication
-can make a small Fourier product more expensive. I optimized one
-shared recursion tree against the multiplicities of these calls.
+This design uses the signed-product tree of the named PhaseProduct
+entry. It builds on the public policies of ssenge in ForShor PRs
+332 and 345, including the semiclassical readout, the HRS hybrid
+comparator with a carry flag, the catalytic data and work Fourier
+transforms and mixed fallback synthesis.
 
-The construction builds on ssenge's public PhaseProduct policy
-(ForShor PR 332) and the order-finding design in PR 345. It reuses
-five reversible evaluation programs, changes where they apply, and
-adds reversible shift pairs to selected programs. The pairs restore
-the operand. Their intermediate widths enter the exact resource
-calculation, so the cost of a wider workspace is included.
+The main change is to choose the recursion separately at each
+evaluation point of a reversible product. I optimized those choices
+jointly across the main multiplication, the Fourier products and the
+comparator products. The tree has 474 internal nodes and four levels.
+It uses smaller products at the large inputs and stops early at small
+inputs. The additional workspace is charged at the peak of the run.
 
-The tree starts with a six-way split. Each of its eleven evaluation
-points has an independent subtree. Each child receives the signed
-width required at its own point. When a split fails to reduce the
-width, the standard lowering uses the signed product directly.
-For example, a low limb shifted left by 31 bits and back requires
-38 bits at a 38-bit input, so this split stops. At a 2348-bit input
-the same program uses a 423-bit workspace per limb and splits
-into eleven products with widths ranging from 392 to 402 bits.
+I also tightened the wide comparator cutoff from 32 to 33 bits.
+All four comparator cutoffs are now 33 bits. The tighter cutoff
+leaves a larger share of the total error budget for synthesis.
+At fixed tree this saves about 212 million expected T gates.
 
-The search keeps alternatives at different peak workspace budgets
-and evaluates the resulting designs by the full-run score.
-This policy is the PhaseProduct input to that design. Its isolated
-PhaseProduct score was not the search objective.
+At $n=2048$ and $\delta=10^{-2}$, the local estimates relative to PR 345
+give about $34.857$ billion fewer fixed T gates and $12.399$ billion
+more expected T gates for rotation synthesis. The net saving is about
+$22.457$ billion expected T gates for 224 additional qubits.
+The local estimate is $5314$ qubits and approximately
+$470.474$ billion expected T gates. This is a model estimate for
+the specified circuit and precision.
