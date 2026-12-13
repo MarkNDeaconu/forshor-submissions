@@ -1,6 +1,4 @@
 import ForShor.ShorVerification.Framework.PhaseLeaf
-import ForShor.ShorVerification.Framework.ComparatorChoice
-import ForShor.ShorVerification.Framework.FullRunDesign
 import ForShor.ShorVerification.Framework.ToomCookTable
 import ForShor.ShorVerification.Framework.Policy
 import ForShor.ShorVerification.Submission.Decide
@@ -12,84 +10,83 @@ open Shor Operations
 abbrev band0K : ℕ := 6
 
 def band0Pts : List Point :=
-  [Point.int 0, Point.frac 0, Point.int 2, Point.int (-2), Point.frac 2, Point.frac (-2), Point.int 1, Point.int (-1), Point.int 3, Point.frac 3, Point.frac (-3)]
+  [Point.int 0, Point.frac 0, Point.frac 2, Point.frac (-2), Point.frac 4, Point.frac (-3), Point.frac 3, Point.int 1, Point.int (-1), Point.int 2, Point.int (-2)]
 
 def band0Ops : Prog band0K :=
   [ valid_ops.phaseProduct 0
   , valid_ops.phaseProduct 5
-  , valid_ops.addScaled 2 4 false 2
-  , valid_ops.addScaled 4 0 true 0
-  , valid_ops.addScaled 0 2 false 2
-  , valid_ops.addScaled 3 5 false 2
-  , valid_ops.addScaled 5 1 true 0
-  , valid_ops.addScaled 1 3 false 2
-  , valid_ops.addScaled 0 1 false 1
-  , valid_ops.phaseProduct 0
-  , valid_ops.addScaled 0 1 true 2
-  , valid_ops.phaseProduct 0
-  , valid_ops.addScaled 0 1 false 1
-  , valid_ops.addScaled 0 4 true 4
-  , valid_ops.addScaled 0 4 false 0
-  , valid_ops.addScaled 1 5 true 4
-  , valid_ops.addScaled 1 5 false 0
-  , valid_ops.addScaled 1 0 false 1
-  , valid_ops.phaseProduct 1
-  , valid_ops.addScaled 1 0 true 2
-  , valid_ops.phaseProduct 1
-  , valid_ops.addScaled 1 0 false 1
-  , valid_ops.addScaled 0 4 false 4
-  , valid_ops.addScaled 0 2 true 2
-  , valid_ops.addScaled 2 0 true 1
-  , valid_ops.shiftL 0 3
-  , valid_ops.addScaled 0 2 false 0
-  , valid_ops.addScaled 2 4 true 0
-  , valid_ops.addScaled 1 5 false 4
-  , valid_ops.addScaled 1 3 true 2
+  , valid_ops.addScaled 3 1 false 2
+  , valid_ops.addScaled 2 0 false 2
+  , valid_ops.addScaled 4 2 false 2
+  , valid_ops.addScaled 5 3 false 2
+  , valid_ops.shiftL 4 1
+  , valid_ops.addScaled 4 5 false 0
+  , valid_ops.shiftL 5 1
+  , valid_ops.addScaled 5 4 true 0
+  , valid_ops.phaseProduct 4
+  , valid_ops.addScaled 3 1 false 4
+  , valid_ops.addScaled 4 3 false 3
+  , valid_ops.phaseProduct 5
+  , valid_ops.addScaled 4 2 false 5
+  , valid_ops.addScaled 4 0 false 9
+  , valid_ops.addScaled 5 4 true 0
+  , valid_ops.shiftR 5 2
+  , valid_ops.addScaled 4 5 true 1
+  , valid_ops.phaseProduct 4
+  , valid_ops.addScaled 2 0 false 0
+  , valid_ops.addScaled 5 2 true 0
+  , valid_ops.addScaled 4 5 false 3
+  , valid_ops.addScaled 5 3 false 1
   , valid_ops.addScaled 3 1 true 1
-  , valid_ops.shiftL 1 3
-  , valid_ops.addScaled 1 3 false 0
-  , valid_ops.addScaled 3 5 true 0
-  , valid_ops.addScaled 2 3 false 0
-  , valid_ops.phaseProduct 2
-  , valid_ops.addScaled 2 3 true 1
-  , valid_ops.phaseProduct 2
-  , valid_ops.addScaled 2 3 false 0
-  , valid_ops.shiftL 0 3
-  , valid_ops.addScaled 0 2 false 0
-  , valid_ops.shiftL 1 3
-  , valid_ops.addScaled 1 3 false 0
-  , valid_ops.addScaled 0 1 false 1
-  , valid_ops.addScaled 0 1 false 0
-  , valid_ops.phaseProduct 0
-  , valid_ops.addScaled 0 5 false 4
-  , valid_ops.addScaled 0 4 true 4
-  , valid_ops.addScaled 0 4 true 6
-  , valid_ops.shiftL 1 2
-  , valid_ops.addScaled 1 0 true 0
-  , valid_ops.addScaled 0 1 true 2
-  , valid_ops.addScaled 1 5 true 6
-  , valid_ops.addScaled 0 1 false 1
-  , valid_ops.phaseProduct 0
-  , valid_ops.addScaled 0 1 true 0
-  , valid_ops.shiftR 0 2
-  , valid_ops.addScaled 1 0 true 1
-  , valid_ops.phaseProduct 1
-  , valid_ops.addScaled 1 0 false 1
-  , valid_ops.addScaled 1 0 false 0
-  , valid_ops.addScaled 0 2 true 0
-  , valid_ops.shiftR 0 3
-  , valid_ops.addScaled 2 4 true 0
-  , valid_ops.addScaled 0 2 true 0
-  , valid_ops.shiftR 0 3
-  , valid_ops.addScaled 2 0 true 1
-  , valid_ops.addScaled 4 0 false 0
-  , valid_ops.addScaled 1 3 true 0
-  , valid_ops.shiftR 1 3
-  , valid_ops.addScaled 3 5 true 0
-  , valid_ops.addScaled 1 3 true 0
-  , valid_ops.shiftR 1 3
+  , valid_ops.addScaled 4 3 false 3
+  , valid_ops.addScaled 3 1 true 4
+  , valid_ops.addScaled 4 3 false 0
+  , valid_ops.addScaled 4 1 true 0
+  , valid_ops.addScaled 4 5 true 0
+  , valid_ops.phaseProduct 4
+  , valid_ops.addScaled 2 0 false 2
+  , valid_ops.addScaled 5 0 false 6
+  , valid_ops.addScaled 5 2 false 2
+  , valid_ops.addScaled 4 5 true 3
+  , valid_ops.addScaled 4 5 false 1
+  , valid_ops.phaseProduct 4
+  , valid_ops.addScaled 4 3 true 3
+  , valid_ops.addScaled 4 1 true 6
+  , valid_ops.addScaled 4 5 false 1
+  , valid_ops.addScaled 5 4 false 0
+  , valid_ops.addScaled 4 2 true 3
+  , valid_ops.addScaled 4 0 true 3
+  , valid_ops.phaseProduct 4
+  , valid_ops.addScaled 4 5 true 1
+  , valid_ops.phaseProduct 4
+  , valid_ops.addScaled 4 5 false 0
+  , valid_ops.shiftL 5 1
+  , valid_ops.addScaled 5 3 true 0
   , valid_ops.addScaled 3 1 true 1
+  , valid_ops.shiftL 5 1
+  , valid_ops.addScaled 5 3 true 0
+  , valid_ops.shiftL 2 2
+  , valid_ops.addScaled 2 0 false 0
+  , valid_ops.addScaled 2 0 true 5
+  , valid_ops.shiftL 5 2
   , valid_ops.addScaled 5 1 false 0
+  , valid_ops.shiftL 4 4
+  , valid_ops.addScaled 4 2 true 0
+  , valid_ops.addScaled 4 2 true 1
+  , valid_ops.addScaled 4 5 false 1
+  , valid_ops.phaseProduct 4
+  , valid_ops.addScaled 4 5 true 2
+  , valid_ops.phaseProduct 4
+  , valid_ops.addScaled 2 0 true 2
+  , valid_ops.addScaled 4 2 true 0
+  , valid_ops.shiftR 4 1
+  , valid_ops.addScaled 4 5 false 0
+  , valid_ops.shiftR 4 3
+  , valid_ops.addScaled 2 0 true 0
+  , valid_ops.shiftR 2 2
+  , valid_ops.addScaled 5 3 true 2
+  , valid_ops.addScaled 5 1 true 0
+  , valid_ops.shiftR 5 4
   , valid_ops.shiftL 0 31
   , valid_ops.shiftR 0 31
   ]
@@ -109,40 +106,44 @@ def band0 : ShorLoweringSetup where
 abbrev band1K : ℕ := 4
 
 def band1Pts : List Point :=
-  [Point.frac 0, Point.int 0, Point.int 2, Point.int (-2), Point.int (-1), Point.int 1, Point.frac 2]
+  [Point.int 0, Point.frac 0, Point.int (-2), Point.int (-1), Point.int 1, Point.frac (-2), Point.frac 2]
 
 def band1Ops : Prog band1K :=
-  [ valid_ops.phaseProduct 3
-  , valid_ops.phaseProduct 0
+  [ valid_ops.phaseProduct 0
+  , valid_ops.phaseProduct 3
+  , valid_ops.addScaled 0 1 true 1
   , valid_ops.shiftL 2 2
   , valid_ops.addScaled 2 0 false 0
-  , valid_ops.addScaled 2 1 false 1
-  , valid_ops.addScaled 2 3 false 3
+  , valid_ops.addScaled 2 3 true 3
   , valid_ops.phaseProduct 2
-  , valid_ops.addScaled 2 1 true 2
-  , valid_ops.addScaled 2 3 true 4
-  , valid_ops.phaseProduct 2
-  , valid_ops.addScaled 2 0 true 0
-  , valid_ops.addScaled 2 0 false 2
-  , valid_ops.addScaled 2 1 true 1
   , valid_ops.addScaled 2 3 false 2
+  , valid_ops.shiftL 2 5
+  , valid_ops.shiftR 2 5
+  , valid_ops.addScaled 2 0 true 0
   , valid_ops.shiftR 2 2
+  , valid_ops.addScaled 0 1 false 0
+  , valid_ops.addScaled 2 0 false 0
   , valid_ops.phaseProduct 2
   , valid_ops.addScaled 2 1 false 1
   , valid_ops.addScaled 2 3 false 1
   , valid_ops.phaseProduct 2
   , valid_ops.shiftL 2 1
-  , valid_ops.addScaled 2 0 true 1
-  , valid_ops.addScaled 2 0 false 3
-  , valid_ops.addScaled 2 1 false 1
   , valid_ops.addScaled 2 3 true 0
-  , valid_ops.phaseProduct 2
-  , valid_ops.addScaled 2 0 true 3
-  , valid_ops.addScaled 2 1 true 2
+  , valid_ops.addScaled 2 0 true 1
+  , valid_ops.shiftL 0 3
+  , valid_ops.addScaled 0 2 false 0
+  , valid_ops.shiftL 3 1
+  , valid_ops.addScaled 3 0 true 0
+  , valid_ops.phaseProduct 3
+  , valid_ops.addScaled 3 0 false 0
+  , valid_ops.shiftR 3 1
+  , valid_ops.addScaled 0 1 false 3
+  , valid_ops.phaseProduct 0
+  , valid_ops.addScaled 0 2 true 0
+  , valid_ops.shiftR 0 3
   , valid_ops.addScaled 2 3 true 0
   , valid_ops.shiftR 2 1
-  , valid_ops.shiftL 3 9
-  , valid_ops.shiftR 3 9
+  , valid_ops.addScaled 2 1 true 1
   ]
 
 theorem band1Hpts : band1Pts.length = q band1K := rfl
@@ -160,24 +161,27 @@ def band1 : ShorLoweringSetup where
 abbrev band2K : ℕ := 3
 
 def band2Pts : List Point :=
-  [Point.int 0, Point.frac 0, Point.int (-1), Point.int 1, Point.frac (-2)]
+  [Point.int 0, Point.frac 0, Point.int (-2), Point.int (-1), Point.int 1]
 
 def band2Ops : Prog band2K :=
   [ valid_ops.phaseProduct 0
   , valid_ops.phaseProduct 2
-  , valid_ops.addScaled 0 1 true 0
+  , valid_ops.shiftL 2 2
   , valid_ops.addScaled 2 0 false 0
+  , valid_ops.addScaled 2 1 true 1
+  , valid_ops.phaseProduct 2
+  , valid_ops.addScaled 2 0 false 2
+  , valid_ops.shiftL 2 4
+  , valid_ops.shiftR 2 4
+  , valid_ops.addScaled 2 0 true 0
+  , valid_ops.shiftR 2 1
+  , valid_ops.addScaled 2 1 true 0
+  , valid_ops.shiftR 2 1
   , valid_ops.phaseProduct 2
   , valid_ops.addScaled 2 1 false 1
   , valid_ops.phaseProduct 2
-  , valid_ops.addScaled 2 0 false 0
-  , valid_ops.addScaled 2 0 false 1
-  , valid_ops.phaseProduct 2
-  , valid_ops.addScaled 0 1 false 0
-  , valid_ops.addScaled 2 0 true 2
-  , valid_ops.addScaled 2 1 false 1
-  , valid_ops.shiftL 2 8
-  , valid_ops.shiftR 2 8
+  , valid_ops.addScaled 2 0 true 0
+  , valid_ops.addScaled 2 1 true 0
   ]
 
 theorem band2Hpts : band2Pts.length = q band2K := rfl
@@ -203,8 +207,8 @@ def band3Ops : Prog band3K :=
   , valid_ops.addScaled 0 1 false 0
   , valid_ops.phaseProduct 0
   , valid_ops.addScaled 0 1 true 0
-  , valid_ops.shiftL 0 4
-  , valid_ops.shiftR 0 4
+  , valid_ops.shiftL 1 4
+  , valid_ops.shiftR 1 4
   ]
 
 theorem band3Hpts : band3Pts.length = q band3K := rfl
@@ -230,8 +234,8 @@ def band4Ops : Prog band4K :=
   , valid_ops.addScaled 0 1 false 0
   , valid_ops.phaseProduct 0
   , valid_ops.addScaled 0 1 true 0
-  , valid_ops.shiftL 1 5
-  , valid_ops.shiftR 1 5
+  , valid_ops.shiftL 0 5
+  , valid_ops.shiftR 0 5
   ]
 
 theorem band4Hpts : band4Pts.length = q band4K := rfl
@@ -257,8 +261,8 @@ def band5Ops : Prog band5K :=
   , valid_ops.addScaled 0 1 false 0
   , valid_ops.phaseProduct 0
   , valid_ops.addScaled 0 1 true 0
-  , valid_ops.shiftL 0 5
-  , valid_ops.shiftR 0 5
+  , valid_ops.shiftL 0 4
+  , valid_ops.shiftR 0 4
   ]
 
 theorem band5Hpts : band5Pts.length = q band5K := rfl
@@ -284,6 +288,8 @@ def band6Ops : Prog band6K :=
   , valid_ops.addScaled 0 1 false 0
   , valid_ops.phaseProduct 0
   , valid_ops.addScaled 0 1 true 0
+  , valid_ops.shiftL 1 5
+  , valid_ops.shiftR 1 5
   ]
 
 theorem band6Hpts : band6Pts.length = q band6K := rfl
@@ -301,22 +307,22 @@ def band6 : ShorLoweringSetup where
 abbrev band7K : ℕ := 3
 
 def band7Pts : List Point :=
-  [Point.frac 0, Point.int 0, Point.int (-1), Point.int 1, Point.int (-2)]
+  [Point.int 0, Point.frac 0, Point.int (-1), Point.int 1, Point.frac (-2)]
 
 def band7Ops : Prog band7K :=
-  [ valid_ops.phaseProduct 2
-  , valid_ops.phaseProduct 0
-  , valid_ops.addScaled 2 1 true 0
-  , valid_ops.addScaled 0 2 false 0
-  , valid_ops.phaseProduct 0
-  , valid_ops.addScaled 0 1 false 1
-  , valid_ops.phaseProduct 0
-  , valid_ops.addScaled 0 2 false 0
-  , valid_ops.addScaled 0 2 false 1
-  , valid_ops.phaseProduct 0
-  , valid_ops.addScaled 2 1 false 0
-  , valid_ops.addScaled 0 2 true 2
-  , valid_ops.addScaled 0 1 false 1
+  [ valid_ops.phaseProduct 0
+  , valid_ops.phaseProduct 2
+  , valid_ops.addScaled 0 1 true 0
+  , valid_ops.addScaled 2 0 false 0
+  , valid_ops.phaseProduct 2
+  , valid_ops.addScaled 2 1 false 1
+  , valid_ops.phaseProduct 2
+  , valid_ops.addScaled 2 0 false 0
+  , valid_ops.addScaled 2 0 false 1
+  , valid_ops.phaseProduct 2
+  , valid_ops.addScaled 0 1 false 0
+  , valid_ops.addScaled 2 0 true 2
+  , valid_ops.addScaled 2 1 false 1
   , valid_ops.shiftL 2 8
   , valid_ops.shiftR 2 8
   ]
@@ -344,8 +350,6 @@ def band8Ops : Prog band8K :=
   , valid_ops.addScaled 0 1 false 0
   , valid_ops.phaseProduct 0
   , valid_ops.addScaled 0 1 true 0
-  , valid_ops.shiftL 1 4
-  , valid_ops.shiftR 1 4
   ]
 
 theorem band8Hpts : band8Pts.length = q band8K := rfl
@@ -549,9 +553,44 @@ def band14 : ShorLoweringSetup where
 abbrev band15K : ℕ := 3
 
 def band15Pts : List Point :=
-  [Point.frac 0, Point.int 0, Point.int (-1), Point.int 1, Point.int (-2)]
+  [Point.int 0, Point.frac 0, Point.int (-1), Point.int 1, Point.frac (-2)]
 
 def band15Ops : Prog band15K :=
+  [ valid_ops.phaseProduct 0
+  , valid_ops.phaseProduct 2
+  , valid_ops.addScaled 0 1 true 0
+  , valid_ops.addScaled 2 0 false 0
+  , valid_ops.phaseProduct 2
+  , valid_ops.addScaled 2 1 false 1
+  , valid_ops.phaseProduct 2
+  , valid_ops.addScaled 2 0 false 0
+  , valid_ops.addScaled 2 0 false 1
+  , valid_ops.phaseProduct 2
+  , valid_ops.addScaled 0 1 false 0
+  , valid_ops.addScaled 2 0 true 2
+  , valid_ops.addScaled 2 1 false 1
+  , valid_ops.shiftL 2 10
+  , valid_ops.shiftR 2 10
+  ]
+
+theorem band15Hpts : band15Pts.length = q band15K := rfl
+
+def band15 : ShorLoweringSetup where
+  k := band15K
+  hk := by decide
+  pts := band15Pts
+  hpts := band15Hpts
+  good := goodToomCookPoints_of_distinct band15Hpts (by decide +kernel)
+  ops := band15Ops
+  consumes := by decide +kernel
+  returns := by decide +kernel
+
+abbrev band16K : ℕ := 3
+
+def band16Pts : List Point :=
+  [Point.frac 0, Point.int 0, Point.int (-1), Point.int 1, Point.int (-2)]
+
+def band16Ops : Prog band16K :=
   [ valid_ops.phaseProduct 2
   , valid_ops.phaseProduct 0
   , valid_ops.addScaled 2 1 true 0
@@ -569,33 +608,6 @@ def band15Ops : Prog band15K :=
   , valid_ops.shiftR 2 10
   ]
 
-theorem band15Hpts : band15Pts.length = q band15K := rfl
-
-def band15 : ShorLoweringSetup where
-  k := band15K
-  hk := by decide
-  pts := band15Pts
-  hpts := band15Hpts
-  good := goodToomCookPoints_of_distinct band15Hpts (by decide +kernel)
-  ops := band15Ops
-  consumes := by decide +kernel
-  returns := by decide +kernel
-
-abbrev band16K : ℕ := 2
-
-def band16Pts : List Point :=
-  [Point.int 0, Point.frac 0, Point.int 1]
-
-def band16Ops : Prog band16K :=
-  [ valid_ops.phaseProduct 0
-  , valid_ops.phaseProduct 1
-  , valid_ops.addScaled 0 1 false 0
-  , valid_ops.phaseProduct 0
-  , valid_ops.addScaled 0 1 true 0
-  , valid_ops.shiftL 1 6
-  , valid_ops.shiftR 1 6
-  ]
-
 theorem band16Hpts : band16Pts.length = q band16K := rfl
 
 def band16 : ShorLoweringSetup where
@@ -608,27 +620,47 @@ def band16 : ShorLoweringSetup where
   consumes := by decide +kernel
   returns := by decide +kernel
 
-abbrev band17K : ℕ := 3
+abbrev band17K : ℕ := 4
 
 def band17Pts : List Point :=
-  [Point.frac 0, Point.int 0, Point.int (-1), Point.int 1, Point.int (-2)]
+  [Point.int 0, Point.frac 0, Point.int (-2), Point.int (-1), Point.int 1, Point.frac (-2), Point.frac 2]
 
 def band17Ops : Prog band17K :=
-  [ valid_ops.phaseProduct 2
-  , valid_ops.phaseProduct 0
-  , valid_ops.addScaled 2 1 true 0
+  [ valid_ops.phaseProduct 0
+  , valid_ops.phaseProduct 3
+  , valid_ops.addScaled 0 1 true 1
+  , valid_ops.shiftL 2 2
+  , valid_ops.addScaled 2 0 false 0
+  , valid_ops.addScaled 2 3 true 3
+  , valid_ops.phaseProduct 2
+  , valid_ops.addScaled 2 0 true 0
+  , valid_ops.shiftR 2 2
+  , valid_ops.addScaled 0 1 false 0
+  , valid_ops.addScaled 2 0 false 0
+  , valid_ops.addScaled 2 3 false 0
+  , valid_ops.phaseProduct 2
+  , valid_ops.addScaled 2 1 false 1
+  , valid_ops.addScaled 2 3 false 1
+  , valid_ops.phaseProduct 2
+  , valid_ops.addScaled 2 0 true 0
+  , valid_ops.shiftL 2 1
+  , valid_ops.addScaled 2 3 true 0
+  , valid_ops.shiftL 0 3
   , valid_ops.addScaled 0 2 false 0
+  , valid_ops.shiftL 3 1
+  , valid_ops.addScaled 3 0 true 0
+  , valid_ops.phaseProduct 3
+  , valid_ops.addScaled 3 0 false 0
+  , valid_ops.shiftR 3 1
+  , valid_ops.addScaled 0 1 false 3
   , valid_ops.phaseProduct 0
-  , valid_ops.addScaled 0 1 false 1
-  , valid_ops.phaseProduct 0
-  , valid_ops.addScaled 0 2 false 0
-  , valid_ops.addScaled 0 2 false 1
-  , valid_ops.phaseProduct 0
-  , valid_ops.addScaled 2 1 false 0
-  , valid_ops.addScaled 0 2 true 2
-  , valid_ops.addScaled 0 1 false 1
-  , valid_ops.shiftL 0 7
-  , valid_ops.shiftR 0 7
+  , valid_ops.addScaled 0 2 true 0
+  , valid_ops.shiftR 0 3
+  , valid_ops.addScaled 2 3 true 0
+  , valid_ops.shiftR 2 1
+  , valid_ops.addScaled 2 1 true 1
+  , valid_ops.shiftL 3 9
+  , valid_ops.shiftR 3 9
   ]
 
 theorem band17Hpts : band17Pts.length = q band17K := rfl
@@ -643,27 +675,19 @@ def band17 : ShorLoweringSetup where
   consumes := by decide +kernel
   returns := by decide +kernel
 
-abbrev band18K : ℕ := 3
+abbrev band18K : ℕ := 2
 
 def band18Pts : List Point :=
-  [Point.int 0, Point.frac 0, Point.int (-1), Point.int 1, Point.frac (-2)]
+  [Point.int 0, Point.frac 0, Point.int 1]
 
 def band18Ops : Prog band18K :=
   [ valid_ops.phaseProduct 0
-  , valid_ops.phaseProduct 2
-  , valid_ops.addScaled 0 1 true 0
-  , valid_ops.addScaled 2 0 false 0
-  , valid_ops.phaseProduct 2
-  , valid_ops.addScaled 2 1 false 1
-  , valid_ops.phaseProduct 2
-  , valid_ops.addScaled 2 0 false 0
-  , valid_ops.addScaled 2 0 false 1
-  , valid_ops.phaseProduct 2
+  , valid_ops.phaseProduct 1
   , valid_ops.addScaled 0 1 false 0
-  , valid_ops.addScaled 2 0 true 2
-  , valid_ops.addScaled 2 1 false 1
-  , valid_ops.shiftL 0 10
-  , valid_ops.shiftR 0 10
+  , valid_ops.phaseProduct 0
+  , valid_ops.addScaled 0 1 true 0
+  , valid_ops.shiftL 1 6
+  , valid_ops.shiftR 1 6
   ]
 
 theorem band18Hpts : band18Pts.length = q band18K := rfl
@@ -681,24 +705,24 @@ def band18 : ShorLoweringSetup where
 abbrev band19K : ℕ := 3
 
 def band19Pts : List Point :=
-  [Point.int 0, Point.frac 0, Point.int (-1), Point.int 1, Point.frac (-2)]
+  [Point.frac 0, Point.int 0, Point.int (-1), Point.int 1, Point.int (-2)]
 
 def band19Ops : Prog band19K :=
-  [ valid_ops.phaseProduct 0
-  , valid_ops.phaseProduct 2
-  , valid_ops.addScaled 0 1 true 0
-  , valid_ops.addScaled 2 0 false 0
-  , valid_ops.phaseProduct 2
-  , valid_ops.addScaled 2 1 false 1
-  , valid_ops.phaseProduct 2
-  , valid_ops.addScaled 2 0 false 0
-  , valid_ops.addScaled 2 0 false 1
-  , valid_ops.phaseProduct 2
-  , valid_ops.addScaled 0 1 false 0
-  , valid_ops.addScaled 2 0 true 2
-  , valid_ops.addScaled 2 1 false 1
-  , valid_ops.shiftL 2 10
-  , valid_ops.shiftR 2 10
+  [ valid_ops.phaseProduct 2
+  , valid_ops.phaseProduct 0
+  , valid_ops.addScaled 2 1 true 0
+  , valid_ops.addScaled 0 2 false 0
+  , valid_ops.phaseProduct 0
+  , valid_ops.addScaled 0 1 false 1
+  , valid_ops.phaseProduct 0
+  , valid_ops.addScaled 0 2 false 0
+  , valid_ops.addScaled 0 2 false 1
+  , valid_ops.phaseProduct 0
+  , valid_ops.addScaled 2 1 false 0
+  , valid_ops.addScaled 0 2 true 2
+  , valid_ops.addScaled 0 1 false 1
+  , valid_ops.shiftL 2 8
+  , valid_ops.shiftR 2 8
   ]
 
 theorem band19Hpts : band19Pts.length = q band19K := rfl
@@ -713,41 +737,27 @@ def band19 : ShorLoweringSetup where
   consumes := by decide +kernel
   returns := by decide +kernel
 
-abbrev band20K : ℕ := 4
+abbrev band20K : ℕ := 3
 
 def band20Pts : List Point :=
-  [Point.frac 0, Point.int 0, Point.int 2, Point.int (-2), Point.int (-1), Point.int 1, Point.frac 2]
+  [Point.frac 0, Point.int 0, Point.int (-1), Point.int 1, Point.int (-2)]
 
 def band20Ops : Prog band20K :=
-  [ valid_ops.phaseProduct 3
+  [ valid_ops.phaseProduct 2
   , valid_ops.phaseProduct 0
-  , valid_ops.shiftL 2 2
-  , valid_ops.addScaled 2 0 false 0
-  , valid_ops.addScaled 2 1 false 1
-  , valid_ops.addScaled 2 3 false 3
-  , valid_ops.phaseProduct 2
-  , valid_ops.addScaled 2 1 true 2
-  , valid_ops.addScaled 2 3 true 4
-  , valid_ops.phaseProduct 2
-  , valid_ops.addScaled 2 0 true 0
-  , valid_ops.addScaled 2 0 false 2
-  , valid_ops.addScaled 2 1 true 1
-  , valid_ops.addScaled 2 3 false 2
-  , valid_ops.shiftR 2 2
-  , valid_ops.phaseProduct 2
-  , valid_ops.addScaled 2 1 false 1
-  , valid_ops.addScaled 2 3 false 1
-  , valid_ops.phaseProduct 2
-  , valid_ops.shiftL 2 1
-  , valid_ops.addScaled 2 0 true 1
-  , valid_ops.addScaled 2 0 false 3
-  , valid_ops.addScaled 2 1 false 1
-  , valid_ops.addScaled 2 3 true 0
-  , valid_ops.phaseProduct 2
-  , valid_ops.addScaled 2 0 true 3
-  , valid_ops.addScaled 2 1 true 2
-  , valid_ops.addScaled 2 3 true 0
-  , valid_ops.shiftR 2 1
+  , valid_ops.addScaled 2 1 true 0
+  , valid_ops.addScaled 0 2 false 0
+  , valid_ops.phaseProduct 0
+  , valid_ops.addScaled 0 1 false 1
+  , valid_ops.phaseProduct 0
+  , valid_ops.addScaled 0 2 false 0
+  , valid_ops.addScaled 0 2 false 1
+  , valid_ops.phaseProduct 0
+  , valid_ops.addScaled 2 1 false 0
+  , valid_ops.addScaled 0 2 true 2
+  , valid_ops.addScaled 0 1 false 1
+  , valid_ops.shiftL 0 7
+  , valid_ops.shiftR 0 7
   ]
 
 theorem band20Hpts : band20Pts.length = q band20K := rfl
@@ -765,24 +775,24 @@ def band20 : ShorLoweringSetup where
 abbrev band21K : ℕ := 3
 
 def band21Pts : List Point :=
-  [Point.frac 0, Point.int 0, Point.int (-1), Point.int 1, Point.int (-2)]
+  [Point.int 0, Point.frac 0, Point.int (-1), Point.int 1, Point.frac (-2)]
 
 def band21Ops : Prog band21K :=
-  [ valid_ops.phaseProduct 2
-  , valid_ops.phaseProduct 0
-  , valid_ops.addScaled 2 1 true 0
-  , valid_ops.addScaled 0 2 false 0
-  , valid_ops.phaseProduct 0
-  , valid_ops.addScaled 0 1 false 1
-  , valid_ops.phaseProduct 0
-  , valid_ops.addScaled 0 2 false 0
-  , valid_ops.addScaled 0 2 false 1
-  , valid_ops.phaseProduct 0
-  , valid_ops.addScaled 2 1 false 0
-  , valid_ops.addScaled 0 2 true 2
-  , valid_ops.addScaled 0 1 false 1
-  , valid_ops.shiftL 0 9
-  , valid_ops.shiftR 0 9
+  [ valid_ops.phaseProduct 0
+  , valid_ops.phaseProduct 2
+  , valid_ops.addScaled 0 1 true 0
+  , valid_ops.addScaled 2 0 false 0
+  , valid_ops.phaseProduct 2
+  , valid_ops.addScaled 2 1 false 1
+  , valid_ops.phaseProduct 2
+  , valid_ops.addScaled 2 0 false 0
+  , valid_ops.addScaled 2 0 false 1
+  , valid_ops.phaseProduct 2
+  , valid_ops.addScaled 0 1 false 0
+  , valid_ops.addScaled 2 0 true 2
+  , valid_ops.addScaled 2 1 false 1
+  , valid_ops.shiftL 0 10
+  , valid_ops.shiftR 0 10
   ]
 
 theorem band21Hpts : band21Pts.length = q band21K := rfl
@@ -797,27 +807,45 @@ def band21 : ShorLoweringSetup where
   consumes := by decide +kernel
   returns := by decide +kernel
 
-abbrev band22K : ℕ := 3
+abbrev band22K : ℕ := 4
 
 def band22Pts : List Point :=
-  [Point.frac 0, Point.int 0, Point.int (-1), Point.int 1, Point.int (-2)]
+  [Point.int 0, Point.frac 0, Point.int (-2), Point.int (-1), Point.int 1, Point.frac (-2), Point.frac 2]
 
 def band22Ops : Prog band22K :=
-  [ valid_ops.phaseProduct 2
-  , valid_ops.phaseProduct 0
-  , valid_ops.addScaled 2 1 true 0
+  [ valid_ops.phaseProduct 0
+  , valid_ops.phaseProduct 3
+  , valid_ops.addScaled 0 1 true 1
+  , valid_ops.shiftL 2 2
+  , valid_ops.addScaled 2 0 false 0
+  , valid_ops.addScaled 2 3 true 3
+  , valid_ops.phaseProduct 2
+  , valid_ops.addScaled 2 0 true 0
+  , valid_ops.shiftR 2 2
+  , valid_ops.addScaled 0 1 false 0
+  , valid_ops.addScaled 2 0 false 0
+  , valid_ops.addScaled 2 3 false 0
+  , valid_ops.phaseProduct 2
+  , valid_ops.addScaled 2 1 false 1
+  , valid_ops.addScaled 2 3 false 1
+  , valid_ops.phaseProduct 2
+  , valid_ops.addScaled 2 0 true 0
+  , valid_ops.shiftL 2 1
+  , valid_ops.addScaled 2 3 true 0
+  , valid_ops.shiftL 0 3
   , valid_ops.addScaled 0 2 false 0
+  , valid_ops.shiftL 3 1
+  , valid_ops.addScaled 3 0 true 0
+  , valid_ops.phaseProduct 3
+  , valid_ops.addScaled 3 0 false 0
+  , valid_ops.shiftR 3 1
+  , valid_ops.addScaled 0 1 false 3
   , valid_ops.phaseProduct 0
-  , valid_ops.addScaled 0 1 false 1
-  , valid_ops.phaseProduct 0
-  , valid_ops.addScaled 0 2 false 0
-  , valid_ops.addScaled 0 2 false 1
-  , valid_ops.phaseProduct 0
-  , valid_ops.addScaled 2 1 false 0
-  , valid_ops.addScaled 0 2 true 2
-  , valid_ops.addScaled 0 1 false 1
-  , valid_ops.shiftL 0 12
-  , valid_ops.shiftR 0 12
+  , valid_ops.addScaled 0 2 true 0
+  , valid_ops.shiftR 0 3
+  , valid_ops.addScaled 2 3 true 0
+  , valid_ops.shiftR 2 1
+  , valid_ops.addScaled 2 1 true 1
   ]
 
 theorem band22Hpts : band22Pts.length = q band22K := rfl
@@ -851,8 +879,8 @@ def band23Ops : Prog band23K :=
   , valid_ops.addScaled 2 1 false 0
   , valid_ops.addScaled 0 2 true 2
   , valid_ops.addScaled 0 1 false 1
-  , valid_ops.shiftL 2 12
-  , valid_ops.shiftR 2 12
+  , valid_ops.shiftL 0 9
+  , valid_ops.shiftR 0 9
   ]
 
 theorem band23Hpts : band23Pts.length = q band23K := rfl
@@ -878,8 +906,8 @@ def band24Ops : Prog band24K :=
   , valid_ops.addScaled 0 1 false 0
   , valid_ops.phaseProduct 0
   , valid_ops.addScaled 0 1 true 0
-  , valid_ops.shiftL 1 7
-  , valid_ops.shiftR 1 7
+  , valid_ops.shiftL 1 8
+  , valid_ops.shiftR 1 8
   ]
 
 theorem band24Hpts : band24Pts.length = q band24K := rfl
@@ -894,19 +922,30 @@ def band24 : ShorLoweringSetup where
   consumes := by decide +kernel
   returns := by decide +kernel
 
-abbrev band25K : ℕ := 2
+abbrev band25K : ℕ := 3
 
 def band25Pts : List Point :=
-  [Point.int 0, Point.frac 0, Point.int 1]
+  [Point.int 0, Point.frac 0, Point.int (-2), Point.int (-1), Point.int 1]
 
 def band25Ops : Prog band25K :=
   [ valid_ops.phaseProduct 0
-  , valid_ops.phaseProduct 1
-  , valid_ops.addScaled 0 1 false 0
-  , valid_ops.phaseProduct 0
-  , valid_ops.addScaled 0 1 true 0
-  , valid_ops.shiftL 1 8
-  , valid_ops.shiftR 1 8
+  , valid_ops.phaseProduct 2
+  , valid_ops.shiftL 2 2
+  , valid_ops.addScaled 2 0 false 0
+  , valid_ops.addScaled 2 1 true 1
+  , valid_ops.phaseProduct 2
+  , valid_ops.addScaled 2 0 false 2
+  , valid_ops.shiftL 2 8
+  , valid_ops.shiftR 2 8
+  , valid_ops.addScaled 2 0 true 0
+  , valid_ops.shiftR 2 1
+  , valid_ops.addScaled 2 1 true 0
+  , valid_ops.shiftR 2 1
+  , valid_ops.phaseProduct 2
+  , valid_ops.addScaled 2 1 false 1
+  , valid_ops.phaseProduct 2
+  , valid_ops.addScaled 2 0 true 0
+  , valid_ops.addScaled 2 1 true 0
   ]
 
 theorem band25Hpts : band25Pts.length = q band25K := rfl
@@ -956,27 +995,43 @@ def band26 : ShorLoweringSetup where
   consumes := by decide +kernel
   returns := by decide +kernel
 
-abbrev band27K : ℕ := 3
+abbrev band27K : ℕ := 4
 
 def band27Pts : List Point :=
-  [Point.frac 0, Point.int 0, Point.int (-1), Point.int 1, Point.int (-2)]
+  [Point.int 0, Point.frac 0, Point.int 2, Point.int 1, Point.int (-1), Point.frac 2, Point.frac (-2)]
 
 def band27Ops : Prog band27K :=
-  [ valid_ops.phaseProduct 2
+  [ valid_ops.phaseProduct 0
+  , valid_ops.phaseProduct 3
+  , valid_ops.shiftL 1 1
+  , valid_ops.addScaled 1 0 false 0
+  , valid_ops.addScaled 1 2 false 2
+  , valid_ops.addScaled 1 3 false 3
+  , valid_ops.phaseProduct 1
+  , valid_ops.addScaled 1 0 false 0
+  , valid_ops.shiftR 1 1
+  , valid_ops.addScaled 1 3 true 2
+  , valid_ops.addScaled 1 2 true 0
+  , valid_ops.addScaled 3 1 false 0
+  , valid_ops.phaseProduct 3
+  , valid_ops.addScaled 3 2 true 1
+  , valid_ops.shiftL 0 1
+  , valid_ops.addScaled 0 3 true 0
   , valid_ops.phaseProduct 0
-  , valid_ops.addScaled 2 1 true 0
-  , valid_ops.addScaled 0 2 false 0
-  , valid_ops.phaseProduct 0
-  , valid_ops.addScaled 0 1 false 1
-  , valid_ops.phaseProduct 0
-  , valid_ops.addScaled 0 2 false 0
-  , valid_ops.addScaled 0 2 false 1
-  , valid_ops.phaseProduct 0
-  , valid_ops.addScaled 2 1 false 0
-  , valid_ops.addScaled 0 2 true 2
-  , valid_ops.addScaled 0 1 false 1
-  , valid_ops.shiftL 0 11
-  , valid_ops.shiftR 0 11
+  , valid_ops.addScaled 0 3 false 0
+  , valid_ops.shiftR 0 1
+  , valid_ops.addScaled 3 1 true 0
+  , valid_ops.shiftL 1 2
+  , valid_ops.addScaled 1 3 false 0
+  , valid_ops.addScaled 1 0 false 2
+  , valid_ops.phaseProduct 1
+  , valid_ops.addScaled 1 2 true 2
+  , valid_ops.addScaled 1 0 true 4
+  , valid_ops.phaseProduct 1
+  , valid_ops.addScaled 1 3 true 0
+  , valid_ops.shiftR 1 2
+  , valid_ops.addScaled 3 2 false 1
+  , valid_ops.addScaled 1 0 false 1
   ]
 
 theorem band27Hpts : band27Pts.length = q band27K := rfl
@@ -994,24 +1049,27 @@ def band27 : ShorLoweringSetup where
 abbrev band28K : ℕ := 3
 
 def band28Pts : List Point :=
-  [Point.int 0, Point.frac 0, Point.int (-1), Point.int 1, Point.frac (-2)]
+  [Point.int 0, Point.frac 0, Point.int (-2), Point.int (-1), Point.int 1]
 
 def band28Ops : Prog band28K :=
   [ valid_ops.phaseProduct 0
   , valid_ops.phaseProduct 2
-  , valid_ops.addScaled 0 1 true 0
+  , valid_ops.shiftL 2 2
   , valid_ops.addScaled 2 0 false 0
+  , valid_ops.addScaled 2 1 true 1
+  , valid_ops.phaseProduct 2
+  , valid_ops.addScaled 2 0 false 2
+  , valid_ops.shiftL 2 6
+  , valid_ops.shiftR 2 6
+  , valid_ops.addScaled 2 0 true 0
+  , valid_ops.shiftR 2 1
+  , valid_ops.addScaled 2 1 true 0
+  , valid_ops.shiftR 2 1
   , valid_ops.phaseProduct 2
   , valid_ops.addScaled 2 1 false 1
   , valid_ops.phaseProduct 2
-  , valid_ops.addScaled 2 0 false 0
-  , valid_ops.addScaled 2 0 false 1
-  , valid_ops.phaseProduct 2
-  , valid_ops.addScaled 0 1 false 0
-  , valid_ops.addScaled 2 0 true 2
-  , valid_ops.addScaled 2 1 false 1
-  , valid_ops.shiftL 0 11
-  , valid_ops.shiftR 0 11
+  , valid_ops.addScaled 2 0 true 0
+  , valid_ops.addScaled 2 1 true 0
   ]
 
 theorem band28Hpts : band28Pts.length = q band28K := rfl
@@ -1045,8 +1103,8 @@ def band29Ops : Prog band29K :=
   , valid_ops.addScaled 0 1 false 0
   , valid_ops.addScaled 2 0 true 2
   , valid_ops.addScaled 2 1 false 1
-  , valid_ops.shiftL 0 8
-  , valid_ops.shiftR 0 8
+  , valid_ops.shiftL 2 12
+  , valid_ops.shiftR 2 12
   ]
 
 theorem band29Hpts : band29Pts.length = q band29K := rfl
@@ -1061,19 +1119,27 @@ def band29 : ShorLoweringSetup where
   consumes := by decide +kernel
   returns := by decide +kernel
 
-abbrev band30K : ℕ := 2
+abbrev band30K : ℕ := 3
 
 def band30Pts : List Point :=
-  [Point.int 0, Point.frac 0, Point.int 1]
+  [Point.int 0, Point.frac 0, Point.int (-1), Point.int 1, Point.frac (-2)]
 
 def band30Ops : Prog band30K :=
   [ valid_ops.phaseProduct 0
-  , valid_ops.phaseProduct 1
-  , valid_ops.addScaled 0 1 false 0
-  , valid_ops.phaseProduct 0
+  , valid_ops.phaseProduct 2
   , valid_ops.addScaled 0 1 true 0
-  , valid_ops.shiftL 1 9
-  , valid_ops.shiftR 1 9
+  , valid_ops.addScaled 2 0 false 0
+  , valid_ops.phaseProduct 2
+  , valid_ops.addScaled 2 1 false 1
+  , valid_ops.phaseProduct 2
+  , valid_ops.addScaled 2 0 false 0
+  , valid_ops.addScaled 2 0 false 1
+  , valid_ops.phaseProduct 2
+  , valid_ops.addScaled 0 1 false 0
+  , valid_ops.addScaled 2 0 true 2
+  , valid_ops.addScaled 2 1 false 1
+  , valid_ops.shiftL 0 11
+  , valid_ops.shiftR 0 11
   ]
 
 theorem band30Hpts : band30Pts.length = q band30K := rfl
@@ -1107,8 +1173,8 @@ def band31Ops : Prog band31K :=
   , valid_ops.addScaled 2 1 false 0
   , valid_ops.addScaled 0 2 true 2
   , valid_ops.addScaled 0 1 false 1
-  , valid_ops.shiftL 0 13
-  , valid_ops.shiftR 0 13
+  , valid_ops.shiftL 2 12
+  , valid_ops.shiftR 2 12
   ]
 
 theorem band31Hpts : band31Pts.length = q band31K := rfl
@@ -1123,34 +1189,181 @@ def band31 : ShorLoweringSetup where
   consumes := by decide +kernel
   returns := by decide +kernel
 
+abbrev band32K : ℕ := 2
+
+def band32Pts : List Point :=
+  [Point.int 0, Point.frac 0, Point.int 1]
+
+def band32Ops : Prog band32K :=
+  [ valid_ops.phaseProduct 0
+  , valid_ops.phaseProduct 1
+  , valid_ops.addScaled 0 1 false 0
+  , valid_ops.phaseProduct 0
+  , valid_ops.addScaled 0 1 true 0
+  , valid_ops.shiftL 1 7
+  , valid_ops.shiftR 1 7
+  ]
+
+theorem band32Hpts : band32Pts.length = q band32K := rfl
+
+def band32 : ShorLoweringSetup where
+  k := band32K
+  hk := by decide
+  pts := band32Pts
+  hpts := band32Hpts
+  good := goodToomCookPoints_of_distinct band32Hpts (by decide +kernel)
+  ops := band32Ops
+  consumes := by decide +kernel
+  returns := by decide +kernel
+
+abbrev band33K : ℕ := 2
+
+def band33Pts : List Point :=
+  [Point.int 0, Point.frac 0, Point.int 1]
+
+def band33Ops : Prog band33K :=
+  [ valid_ops.phaseProduct 0
+  , valid_ops.phaseProduct 1
+  , valid_ops.addScaled 0 1 false 0
+  , valid_ops.phaseProduct 0
+  , valid_ops.addScaled 0 1 true 0
+  , valid_ops.shiftL 1 9
+  , valid_ops.shiftR 1 9
+  ]
+
+theorem band33Hpts : band33Pts.length = q band33K := rfl
+
+def band33 : ShorLoweringSetup where
+  k := band33K
+  hk := by decide
+  pts := band33Pts
+  hpts := band33Hpts
+  good := goodToomCookPoints_of_distinct band33Hpts (by decide +kernel)
+  ops := band33Ops
+  consumes := by decide +kernel
+  returns := by decide +kernel
+
+abbrev band34K : ℕ := 3
+
+def band34Pts : List Point :=
+  [Point.frac 0, Point.int 0, Point.int (-1), Point.int 1, Point.int (-2)]
+
+def band34Ops : Prog band34K :=
+  [ valid_ops.phaseProduct 2
+  , valid_ops.phaseProduct 0
+  , valid_ops.addScaled 2 1 true 0
+  , valid_ops.addScaled 0 2 false 0
+  , valid_ops.phaseProduct 0
+  , valid_ops.addScaled 0 1 false 1
+  , valid_ops.phaseProduct 0
+  , valid_ops.addScaled 0 2 false 0
+  , valid_ops.addScaled 0 2 false 1
+  , valid_ops.phaseProduct 0
+  , valid_ops.addScaled 2 1 false 0
+  , valid_ops.addScaled 0 2 true 2
+  , valid_ops.addScaled 0 1 false 1
+  , valid_ops.shiftL 0 13
+  , valid_ops.shiftR 0 13
+  ]
+
+theorem band34Hpts : band34Pts.length = q band34K := rfl
+
+def band34 : ShorLoweringSetup where
+  k := band34K
+  hk := by decide
+  pts := band34Pts
+  hpts := band34Hpts
+  good := goodToomCookPoints_of_distinct band34Hpts (by decide +kernel)
+  ops := band34Ops
+  consumes := by decide +kernel
+  returns := by decide +kernel
+
+abbrev band35K : ℕ := 3
+
+def band35Pts : List Point :=
+  [Point.frac 0, Point.int 0, Point.int (-1), Point.int 1, Point.int (-2)]
+
+def band35Ops : Prog band35K :=
+  [ valid_ops.phaseProduct 2
+  , valid_ops.phaseProduct 0
+  , valid_ops.addScaled 2 1 true 0
+  , valid_ops.addScaled 0 2 false 0
+  , valid_ops.phaseProduct 0
+  , valid_ops.addScaled 0 1 false 1
+  , valid_ops.phaseProduct 0
+  , valid_ops.addScaled 0 2 false 0
+  , valid_ops.addScaled 0 2 false 1
+  , valid_ops.phaseProduct 0
+  , valid_ops.addScaled 2 1 false 0
+  , valid_ops.addScaled 0 2 true 2
+  , valid_ops.addScaled 0 1 false 1
+  , valid_ops.shiftL 0 11
+  , valid_ops.shiftR 0 11
+  ]
+
+theorem band35Hpts : band35Pts.length = q band35K := rfl
+
+def band35 : ShorLoweringSetup where
+  k := band35K
+  hk := by decide
+  pts := band35Pts
+  hpts := band35Hpts
+  good := goodToomCookPoints_of_distinct band35Hpts (by decide +kernel)
+  ops := band35Ops
+  consumes := by decide +kernel
+  returns := by decide +kernel
+
+abbrev band36K : ℕ := 3
+
+def band36Pts : List Point :=
+  [Point.int 0, Point.frac 0, Point.frac (-2), Point.int (-1), Point.int 1]
+
+def band36Ops : Prog band36K :=
+  [ valid_ops.phaseProduct 0
+  , valid_ops.phaseProduct 2
+  , valid_ops.shiftL 0 1
+  , valid_ops.addScaled 0 1 true 0
+  , valid_ops.shiftL 0 1
+  , valid_ops.addScaled 0 2 false 0
+  , valid_ops.phaseProduct 0
+  , valid_ops.addScaled 0 1 true 1
+  , valid_ops.addScaled 0 2 false 2
+  , valid_ops.shiftL 0 4
+  , valid_ops.shiftR 0 4
+  , valid_ops.addScaled 0 2 true 0
+  , valid_ops.shiftR 0 2
+  , valid_ops.phaseProduct 0
+  , valid_ops.addScaled 0 1 false 1
+  , valid_ops.phaseProduct 0
+  , valid_ops.addScaled 0 1 true 0
+  , valid_ops.addScaled 0 2 true 0
+  ]
+
+theorem band36Hpts : band36Pts.length = q band36K := rfl
+
+def band36 : ShorLoweringSetup where
+  k := band36K
+  hk := by decide
+  pts := band36Pts
+  hpts := band36Hpts
+  good := goodToomCookPoints_of_distinct band36Hpts (by decide +kernel)
+  ops := band36Ops
+  consumes := by decide +kernel
+  returns := by decide +kernel
+
 def bands : ShorPolicySubmission where
-  bands := [(4096, band0), (4095, band1), (4094, band2), (4093, band3), (4092, band4), (4091, band5), (4090, band6), (4089, band7), (4088, band8), (4087, band9), (4086, band10), (4085, band11), (4084, band12), (4083, band13), (4082, band14), (4081, band15), (4080, band16), (4079, band17), (4078, band18), (4077, band19), (4076, band20), (4075, band21), (4074, band22), (4073, band23), (4072, band24), (4071, band25), (4070, band26), (4069, band27), (4068, band28), (4067, band29), (4066, band30), (4065, band31)]
+  bands := [(4096, band0), (4095, band1), (4094, band2), (4093, band3), (4092, band4), (4091, band5), (4090, band6), (4089, band7), (4088, band8), (4087, band9), (4086, band10), (4085, band11), (4084, band12), (4083, band13), (4082, band14), (4081, band15), (4080, band16), (4079, band17), (4078, band18), (4077, band19), (4076, band20), (4075, band21), (4074, band22), (4073, band23), (4072, band24), (4071, band25), (4070, band26), (4069, band27), (4068, band28), (4067, band29), (4066, band30), (4065, band31), (4064, band32), (4063, band33), (4062, band34), (4061, band35), (4060, band36)]
   sorted := by decide
   widthRule := .exact
 
 def tree : ShorLoweringTree :=
-  .node 0 11 ![.node 1 7 ![.node 2 5 ![.node 3 3 ![.leaf, .leaf, .leaf], .node 3 3 ![.leaf, .leaf, .leaf], .node 4 3 ![.leaf, .leaf, .leaf], .node 5 3 ![.leaf, .leaf, .leaf], .node 6 3 ![.leaf, .leaf, .leaf]], .node 7 5 ![.node 8 3 ![.leaf, .leaf, .leaf], .node 8 3 ![.leaf, .leaf, .leaf], .node 3 3 ![.leaf, .leaf, .leaf], .node 4 3 ![.leaf, .leaf, .leaf], .node 5 3 ![.leaf, .leaf, .leaf]], .node 9 5 ![.node 10 3 ![.leaf, .leaf, .leaf], .node 5 3 ![.leaf, .leaf, .leaf], .node 5 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf]], .node 9 5 ![.node 10 3 ![.leaf, .leaf, .leaf], .node 5 3 ![.leaf, .leaf, .leaf], .node 5 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf]], .node 12 5 ![.node 3 3 ![.leaf, .leaf, .leaf], .node 3 3 ![.leaf, .leaf, .leaf], .node 4 3 ![.leaf, .leaf, .leaf], .node 6 3 ![.leaf, .leaf, .leaf], .node 6 3 ![.leaf, .leaf, .leaf]], .node 13 5 ![.node 10 3 ![.leaf, .leaf, .leaf], .node 10 3 ![.leaf, .leaf, .leaf], .node 9 5 ![.leaf, .leaf, .leaf, .leaf, .leaf], .node 14 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf]], .node 15 5 ![.node 6 3 ![.leaf, .leaf, .leaf], .node 6 3 ![.leaf, .leaf, .leaf], .node 6 3 ![.leaf, .leaf, .leaf], .node 6 3 ![.leaf, .leaf, .leaf], .node 6 3 ![.leaf, .leaf, .leaf]]], .node 1 7 ![.node 7 5 ![.node 3 3 ![.leaf, .leaf, .leaf], .node 3 3 ![.leaf, .leaf, .leaf], .node 5 3 ![.leaf, .leaf, .leaf], .node 5 3 ![.leaf, .leaf, .leaf], .node 16 3 ![.leaf, .leaf, .leaf]], .node 7 5 ![.node 3 3 ![.leaf, .leaf, .leaf], .node 8 3 ![.leaf, .leaf, .leaf], .node 5 3 ![.leaf, .leaf, .leaf], .node 4 3 ![.leaf, .leaf, .leaf], .node 16 3 ![.leaf, .leaf, .leaf]], .node 17 5 ![.node 5 3 ![.leaf, .leaf, .leaf], .node 5 3 ![.leaf, .leaf, .leaf], .node 16 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf], .node 16 3 ![.leaf, .leaf, .leaf]], .node 17 5 ![.node 5 3 ![.leaf, .leaf, .leaf], .node 5 3 ![.leaf, .leaf, .leaf], .node 16 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf], .node 16 3 ![.leaf, .leaf, .leaf]], .node 12 5 ![.node 6 3 ![.leaf, .leaf, .leaf], .node 6 3 ![.leaf, .leaf, .leaf], .node 6 3 ![.leaf, .leaf, .leaf], .node 6 3 ![.leaf, .leaf, .leaf], .node 6 3 ![.leaf, .leaf, .leaf]], .node 18 5 ![.node 6 3 ![.leaf, .leaf, .leaf], .node 6 3 ![.leaf, .leaf, .leaf], .node 6 3 ![.leaf, .leaf, .leaf], .node 6 3 ![.leaf, .leaf, .leaf], .node 6 3 ![.leaf, .leaf, .leaf]], .node 19 5 ![.node 6 3 ![.leaf, .leaf, .leaf], .node 6 3 ![.leaf, .leaf, .leaf], .node 6 3 ![.leaf, .leaf, .leaf], .node 6 3 ![.leaf, .leaf, .leaf], .node 6 3 ![.leaf, .leaf, .leaf]]], .node 20 7 ![.node 7 5 ![.node 3 3 ![.leaf, .leaf, .leaf], .node 10 3 ![.leaf, .leaf, .leaf], .node 9 5 ![.leaf, .leaf, .leaf, .leaf, .leaf], .node 14 3 ![.leaf, .leaf, .leaf], .node 16 3 ![.leaf, .leaf, .leaf]], .node 21 5 ![.node 10 3 ![.leaf, .leaf, .leaf], .node 10 3 ![.leaf, .leaf, .leaf], .node 5 3 ![.leaf, .leaf, .leaf], .node 14 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf]], .node 22 5 ![.node 5 3 ![.leaf, .leaf, .leaf], .node 4 3 ![.leaf, .leaf, .leaf], .node 5 3 ![.leaf, .leaf, .leaf], .node 16 3 ![.leaf, .leaf, .leaf], .node 6 3 ![.leaf, .leaf, .leaf]], .node 22 5 ![.node 5 3 ![.leaf, .leaf, .leaf], .node 4 3 ![.leaf, .leaf, .leaf], .node 5 3 ![.leaf, .leaf, .leaf], .node 16 3 ![.leaf, .leaf, .leaf], .node 6 3 ![.leaf, .leaf, .leaf]], .node 15 5 ![.node 10 3 ![.leaf, .leaf, .leaf], .node 5 3 ![.leaf, .leaf, .leaf], .node 5 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf]], .node 19 5 ![.node 5 3 ![.leaf, .leaf, .leaf], .node 5 3 ![.leaf, .leaf, .leaf], .node 5 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf]], .node 23 5 ![.node 5 3 ![.leaf, .leaf, .leaf], .node 4 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf], .node 16 3 ![.leaf, .leaf, .leaf], .node 24 3 ![.leaf, .leaf, .leaf]]], .node 20 7 ![.node 7 5 ![.node 3 3 ![.leaf, .leaf, .leaf], .node 10 3 ![.leaf, .leaf, .leaf], .node 9 5 ![.leaf, .leaf, .leaf, .leaf, .leaf], .node 14 3 ![.leaf, .leaf, .leaf], .node 16 3 ![.leaf, .leaf, .leaf]], .node 21 5 ![.node 10 3 ![.leaf, .leaf, .leaf], .node 10 3 ![.leaf, .leaf, .leaf], .node 5 3 ![.leaf, .leaf, .leaf], .node 14 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf]], .node 22 5 ![.node 5 3 ![.leaf, .leaf, .leaf], .node 4 3 ![.leaf, .leaf, .leaf], .node 5 3 ![.leaf, .leaf, .leaf], .node 16 3 ![.leaf, .leaf, .leaf], .node 6 3 ![.leaf, .leaf, .leaf]], .node 22 5 ![.node 5 3 ![.leaf, .leaf, .leaf], .node 4 3 ![.leaf, .leaf, .leaf], .node 5 3 ![.leaf, .leaf, .leaf], .node 16 3 ![.leaf, .leaf, .leaf], .node 6 3 ![.leaf, .leaf, .leaf]], .node 15 5 ![.node 10 3 ![.leaf, .leaf, .leaf], .node 5 3 ![.leaf, .leaf, .leaf], .node 5 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf]], .node 19 5 ![.node 5 3 ![.leaf, .leaf, .leaf], .node 5 3 ![.leaf, .leaf, .leaf], .node 5 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf]], .node 23 5 ![.node 5 3 ![.leaf, .leaf, .leaf], .node 4 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf], .node 16 3 ![.leaf, .leaf, .leaf], .node 24 3 ![.leaf, .leaf, .leaf]]], .node 20 7 ![.node 2 5 ![.node 10 3 ![.leaf, .leaf, .leaf], .node 3 3 ![.leaf, .leaf, .leaf], .node 9 5 ![.leaf, .leaf, .leaf, .leaf, .leaf], .node 14 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf]], .node 21 5 ![.node 25 3 ![.leaf, .leaf, .leaf], .node 10 3 ![.leaf, .leaf, .leaf], .node 5 3 ![.leaf, .leaf, .leaf], .node 14 3 ![.leaf, .leaf, .leaf], .node 14 3 ![.leaf, .leaf, .leaf]], .node 23 5 ![.node 5 3 ![.leaf, .leaf, .leaf], .node 4 3 ![.leaf, .leaf, .leaf], .node 5 3 ![.leaf, .leaf, .leaf], .node 16 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf]], .node 23 5 ![.node 5 3 ![.leaf, .leaf, .leaf], .node 4 3 ![.leaf, .leaf, .leaf], .node 5 3 ![.leaf, .leaf, .leaf], .node 16 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf]], .node 15 5 ![.node 10 3 ![.leaf, .leaf, .leaf], .node 3 3 ![.leaf, .leaf, .leaf], .node 14 3 ![.leaf, .leaf, .leaf], .node 5 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf]], .node 19 5 ![.node 3 3 ![.leaf, .leaf, .leaf], .node 10 3 ![.leaf, .leaf, .leaf], .node 14 3 ![.leaf, .leaf, .leaf], .node 5 3 ![.leaf, .leaf, .leaf], .node 16 3 ![.leaf, .leaf, .leaf]], .node 26 5 ![.node 5 3 ![.leaf, .leaf, .leaf], .node 4 3 ![.leaf, .leaf, .leaf], .node 5 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf]]], .node 20 7 ![.node 2 5 ![.node 10 3 ![.leaf, .leaf, .leaf], .node 10 3 ![.leaf, .leaf, .leaf], .node 9 5 ![.leaf, .leaf, .leaf, .leaf, .leaf], .node 14 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf]], .node 21 5 ![.node 25 3 ![.leaf, .leaf, .leaf], .node 10 3 ![.leaf, .leaf, .leaf], .node 5 3 ![.leaf, .leaf, .leaf], .node 14 3 ![.leaf, .leaf, .leaf], .node 14 3 ![.leaf, .leaf, .leaf]], .node 23 5 ![.node 4 3 ![.leaf, .leaf, .leaf], .node 4 3 ![.leaf, .leaf, .leaf], .node 5 3 ![.leaf, .leaf, .leaf], .node 16 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf]], .node 23 5 ![.node 4 3 ![.leaf, .leaf, .leaf], .node 4 3 ![.leaf, .leaf, .leaf], .node 5 3 ![.leaf, .leaf, .leaf], .node 16 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf]], .node 15 5 ![.node 4 3 ![.leaf, .leaf, .leaf], .node 10 3 ![.leaf, .leaf, .leaf], .node 14 3 ![.leaf, .leaf, .leaf], .node 14 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf]], .node 19 5 ![.node 3 3 ![.leaf, .leaf, .leaf], .node 10 3 ![.leaf, .leaf, .leaf], .node 14 3 ![.leaf, .leaf, .leaf], .node 5 3 ![.leaf, .leaf, .leaf], .node 16 3 ![.leaf, .leaf, .leaf]], .node 26 5 ![.node 5 3 ![.leaf, .leaf, .leaf], .node 4 3 ![.leaf, .leaf, .leaf], .node 5 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf]]], .node 20 7 ![.node 2 5 ![.node 10 3 ![.leaf, .leaf, .leaf], .node 10 3 ![.leaf, .leaf, .leaf], .node 9 5 ![.leaf, .leaf, .leaf, .leaf, .leaf], .node 14 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf]], .node 7 5 ![.node 10 3 ![.leaf, .leaf, .leaf], .node 10 3 ![.leaf, .leaf, .leaf], .node 5 3 ![.leaf, .leaf, .leaf], .node 14 3 ![.leaf, .leaf, .leaf], .node 14 3 ![.leaf, .leaf, .leaf]], .node 27 5 ![.node 5 3 ![.leaf, .leaf, .leaf], .node 4 3 ![.leaf, .leaf, .leaf], .node 5 3 ![.leaf, .leaf, .leaf], .node 16 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf]], .node 27 5 ![.node 5 3 ![.leaf, .leaf, .leaf], .node 4 3 ![.leaf, .leaf, .leaf], .node 5 3 ![.leaf, .leaf, .leaf], .node 16 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf]], .node 15 5 ![.node 4 3 ![.leaf, .leaf, .leaf], .node 10 3 ![.leaf, .leaf, .leaf], .node 14 3 ![.leaf, .leaf, .leaf], .node 14 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf]], .node 15 5 ![.node 4 3 ![.leaf, .leaf, .leaf], .node 10 3 ![.leaf, .leaf, .leaf], .node 14 3 ![.leaf, .leaf, .leaf], .node 14 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf]], .node 28 5 ![.node 5 3 ![.leaf, .leaf, .leaf], .node 4 3 ![.leaf, .leaf, .leaf], .node 5 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf]]], .node 20 7 ![.node 29 5 ![.node 10 3 ![.leaf, .leaf, .leaf], .node 10 3 ![.leaf, .leaf, .leaf], .node 9 5 ![.leaf, .leaf, .leaf, .leaf, .leaf], .node 9 5 ![.leaf, .leaf, .leaf, .leaf, .leaf], .node 5 3 ![.leaf, .leaf, .leaf]], .node 7 5 ![.node 10 3 ![.leaf, .leaf, .leaf], .node 10 3 ![.leaf, .leaf, .leaf], .node 5 3 ![.leaf, .leaf, .leaf], .node 14 3 ![.leaf, .leaf, .leaf], .node 14 3 ![.leaf, .leaf, .leaf]], .node 27 5 ![.node 5 3 ![.leaf, .leaf, .leaf], .node 4 3 ![.leaf, .leaf, .leaf], .node 5 3 ![.leaf, .leaf, .leaf], .node 16 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf]], .node 27 5 ![.node 5 3 ![.leaf, .leaf, .leaf], .node 4 3 ![.leaf, .leaf, .leaf], .node 5 3 ![.leaf, .leaf, .leaf], .node 16 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf]], .node 15 5 ![.node 4 3 ![.leaf, .leaf, .leaf], .node 10 3 ![.leaf, .leaf, .leaf], .node 14 3 ![.leaf, .leaf, .leaf], .node 14 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf]], .node 15 5 ![.node 4 3 ![.leaf, .leaf, .leaf], .node 10 3 ![.leaf, .leaf, .leaf], .node 14 3 ![.leaf, .leaf, .leaf], .node 14 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf]], .node 28 5 ![.node 5 3 ![.leaf, .leaf, .leaf], .node 4 3 ![.leaf, .leaf, .leaf], .node 5 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf]]], .node 20 7 ![.node 15 5 ![.node 10 3 ![.leaf, .leaf, .leaf], .node 10 3 ![.leaf, .leaf, .leaf], .node 30 3 ![.leaf, .leaf, .leaf], .node 14 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf]], .node 12 5 ![.node 10 3 ![.leaf, .leaf, .leaf], .node 3 3 ![.leaf, .leaf, .leaf], .node 9 5 ![.leaf, .leaf, .leaf, .leaf, .leaf], .node 14 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf]], .node 31 5 ![.node 5 3 ![.leaf, .leaf, .leaf], .node 5 3 ![.leaf, .leaf, .leaf], .node 6 3 ![.leaf, .leaf, .leaf], .node 6 3 ![.leaf, .leaf, .leaf], .node 6 3 ![.leaf, .leaf, .leaf]], .node 31 5 ![.node 5 3 ![.leaf, .leaf, .leaf], .node 5 3 ![.leaf, .leaf, .leaf], .node 6 3 ![.leaf, .leaf, .leaf], .node 6 3 ![.leaf, .leaf, .leaf], .node 6 3 ![.leaf, .leaf, .leaf]], .node 27 5 ![.node 5 3 ![.leaf, .leaf, .leaf], .node 5 3 ![.leaf, .leaf, .leaf], .node 5 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf]], .node 28 5 ![.node 5 3 ![.leaf, .leaf, .leaf], .node 9 5 ![.leaf, .leaf, .leaf, .leaf, .leaf], .node 14 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf]], .node 23 5 ![.node 5 3 ![.leaf, .leaf, .leaf], .node 5 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf], .node 24 3 ![.leaf, .leaf, .leaf]]], .node 20 7 ![.node 19 5 ![.node 10 3 ![.leaf, .leaf, .leaf], .node 10 3 ![.leaf, .leaf, .leaf], .node 30 3 ![.leaf, .leaf, .leaf], .node 14 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf]], .node 12 5 ![.node 10 3 ![.leaf, .leaf, .leaf], .node 10 3 ![.leaf, .leaf, .leaf], .node 9 5 ![.leaf, .leaf, .leaf, .leaf, .leaf], .node 14 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf]], .node 31 5 ![.node 5 3 ![.leaf, .leaf, .leaf], .node 5 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf], .node 24 3 ![.leaf, .leaf, .leaf]], .node 31 5 ![.node 5 3 ![.leaf, .leaf, .leaf], .node 5 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf], .node 24 3 ![.leaf, .leaf, .leaf]], .node 27 5 ![.node 10 3 ![.leaf, .leaf, .leaf], .node 5 3 ![.leaf, .leaf, .leaf], .node 14 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf], .node 16 3 ![.leaf, .leaf, .leaf]], .node 27 5 ![.node 10 3 ![.leaf, .leaf, .leaf], .node 5 3 ![.leaf, .leaf, .leaf], .node 14 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf], .node 16 3 ![.leaf, .leaf, .leaf]], .node 23 5 ![.node 14 3 ![.leaf, .leaf, .leaf], .node 9 5 ![.leaf, .leaf, .leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf], .node 16 3 ![.leaf, .leaf, .leaf], .node 24 3 ![.leaf, .leaf, .leaf]]], .node 20 7 ![.node 19 5 ![.node 10 3 ![.leaf, .leaf, .leaf], .node 10 3 ![.leaf, .leaf, .leaf], .node 30 3 ![.leaf, .leaf, .leaf], .node 14 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf]], .node 12 5 ![.node 10 3 ![.leaf, .leaf, .leaf], .node 10 3 ![.leaf, .leaf, .leaf], .node 9 5 ![.leaf, .leaf, .leaf, .leaf, .leaf], .node 14 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf]], .node 31 5 ![.node 5 3 ![.leaf, .leaf, .leaf], .node 5 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf], .node 24 3 ![.leaf, .leaf, .leaf]], .node 31 5 ![.node 5 3 ![.leaf, .leaf, .leaf], .node 5 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf], .node 24 3 ![.leaf, .leaf, .leaf]], .node 27 5 ![.node 10 3 ![.leaf, .leaf, .leaf], .node 5 3 ![.leaf, .leaf, .leaf], .node 14 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf], .node 16 3 ![.leaf, .leaf, .leaf]], .node 27 5 ![.node 10 3 ![.leaf, .leaf, .leaf], .node 5 3 ![.leaf, .leaf, .leaf], .node 14 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf], .node 16 3 ![.leaf, .leaf, .leaf]], .node 23 5 ![.node 14 3 ![.leaf, .leaf, .leaf], .node 9 5 ![.leaf, .leaf, .leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf], .node 16 3 ![.leaf, .leaf, .leaf], .node 24 3 ![.leaf, .leaf, .leaf]]]]
+  .node 0 11 ![.node 1 7 ![.node 2 5 ![.node 3 3 ![.leaf, .leaf, .leaf], .node 3 3 ![.leaf, .leaf, .leaf], .node 4 3 ![.leaf, .leaf, .leaf], .node 5 3 ![.leaf, .leaf, .leaf], .node 6 3 ![.leaf, .leaf, .leaf]], .node 7 5 ![.node 5 3 ![.leaf, .leaf, .leaf], .node 5 3 ![.leaf, .leaf, .leaf], .node 6 3 ![.leaf, .leaf, .leaf], .node 4 3 ![.leaf, .leaf, .leaf], .node 8 3 ![.leaf, .leaf, .leaf]], .node 9 5 ![.node 10 3 ![.leaf, .leaf, .leaf], .node 4 3 ![.leaf, .leaf, .leaf], .node 4 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf]], .node 12 5 ![.node 6 3 ![.leaf, .leaf, .leaf], .node 5 3 ![.leaf, .leaf, .leaf], .node 6 3 ![.leaf, .leaf, .leaf], .node 8 3 ![.leaf, .leaf, .leaf], .node 8 3 ![.leaf, .leaf, .leaf]], .node 13 5 ![.node 10 3 ![.leaf, .leaf, .leaf], .node 10 3 ![.leaf, .leaf, .leaf], .node 9 5 ![.leaf, .leaf, .leaf, .leaf, .leaf], .node 14 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf]], .node 15 5 ![.node 8 3 ![.leaf, .leaf, .leaf], .node 8 3 ![.leaf, .leaf, .leaf], .node 8 3 ![.leaf, .leaf, .leaf], .node 8 3 ![.leaf, .leaf, .leaf], .node 8 3 ![.leaf, .leaf, .leaf]], .node 16 5 ![.node 8 3 ![.leaf, .leaf, .leaf], .node 8 3 ![.leaf, .leaf, .leaf], .node 8 3 ![.leaf, .leaf, .leaf], .node 8 3 ![.leaf, .leaf, .leaf], .node 8 3 ![.leaf, .leaf, .leaf]]], .node 17 7 ![.node 2 5 ![.node 3 3 ![.leaf, .leaf, .leaf], .node 5 3 ![.leaf, .leaf, .leaf], .node 18 3 ![.leaf, .leaf, .leaf], .node 4 3 ![.leaf, .leaf, .leaf], .node 6 3 ![.leaf, .leaf, .leaf]], .node 19 5 ![.node 5 3 ![.leaf, .leaf, .leaf], .node 5 3 ![.leaf, .leaf, .leaf], .node 4 3 ![.leaf, .leaf, .leaf], .node 4 3 ![.leaf, .leaf, .leaf], .node 18 3 ![.leaf, .leaf, .leaf]], .node 20 5 ![.node 4 3 ![.leaf, .leaf, .leaf], .node 4 3 ![.leaf, .leaf, .leaf], .node 18 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf], .node 18 3 ![.leaf, .leaf, .leaf]], .node 12 5 ![.node 8 3 ![.leaf, .leaf, .leaf], .node 8 3 ![.leaf, .leaf, .leaf], .node 8 3 ![.leaf, .leaf, .leaf], .node 8 3 ![.leaf, .leaf, .leaf], .node 8 3 ![.leaf, .leaf, .leaf]], .node 21 5 ![.node 8 3 ![.leaf, .leaf, .leaf], .node 8 3 ![.leaf, .leaf, .leaf], .node 8 3 ![.leaf, .leaf, .leaf], .node 8 3 ![.leaf, .leaf, .leaf], .node 8 3 ![.leaf, .leaf, .leaf]], .node 15 5 ![.node 8 3 ![.leaf, .leaf, .leaf], .node 8 3 ![.leaf, .leaf, .leaf], .node 8 3 ![.leaf, .leaf, .leaf], .node 8 3 ![.leaf, .leaf, .leaf], .node 8 3 ![.leaf, .leaf, .leaf]], .node 15 5 ![.node 8 3 ![.leaf, .leaf, .leaf], .node 8 3 ![.leaf, .leaf, .leaf], .node 8 3 ![.leaf, .leaf, .leaf], .node 8 3 ![.leaf, .leaf, .leaf], .node 8 3 ![.leaf, .leaf, .leaf]]], .node 22 7 ![.node 23 5 ![.node 24 3 ![.leaf, .leaf, .leaf], .node 10 3 ![.leaf, .leaf, .leaf], .node 4 3 ![.leaf, .leaf, .leaf], .node 14 3 ![.leaf, .leaf, .leaf], .node 14 3 ![.leaf, .leaf, .leaf]], .node 7 5 ![.node 10 3 ![.leaf, .leaf, .leaf], .node 5 3 ![.leaf, .leaf, .leaf], .node 9 5 ![.leaf, .leaf, .leaf, .leaf, .leaf], .node 14 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf]], .node 25 5 ![.node 6 3 ![.leaf, .leaf, .leaf], .node 4 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf], .node 4 3 ![.leaf, .leaf, .leaf], .node 18 3 ![.leaf, .leaf, .leaf]], .node 16 5 ![.node 10 3 ![.leaf, .leaf, .leaf], .node 5 3 ![.leaf, .leaf, .leaf], .node 14 3 ![.leaf, .leaf, .leaf], .node 4 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf]], .node 15 5 ![.node 5 3 ![.leaf, .leaf, .leaf], .node 10 3 ![.leaf, .leaf, .leaf], .node 14 3 ![.leaf, .leaf, .leaf], .node 4 3 ![.leaf, .leaf, .leaf], .node 18 3 ![.leaf, .leaf, .leaf]], .node 26 5 ![.node 4 3 ![.leaf, .leaf, .leaf], .node 6 3 ![.leaf, .leaf, .leaf], .node 4 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf]], .node 26 5 ![.node 4 3 ![.leaf, .leaf, .leaf], .node 6 3 ![.leaf, .leaf, .leaf], .node 4 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf]]], .node 27 7 ![.node 23 5 ![.node 24 3 ![.leaf, .leaf, .leaf], .node 10 3 ![.leaf, .leaf, .leaf], .node 4 3 ![.leaf, .leaf, .leaf], .node 14 3 ![.leaf, .leaf, .leaf], .node 14 3 ![.leaf, .leaf, .leaf]], .node 7 5 ![.node 10 3 ![.leaf, .leaf, .leaf], .node 10 3 ![.leaf, .leaf, .leaf], .node 9 5 ![.leaf, .leaf, .leaf, .leaf, .leaf], .node 14 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf]], .node 25 5 ![.node 6 3 ![.leaf, .leaf, .leaf], .node 6 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf], .node 4 3 ![.leaf, .leaf, .leaf], .node 18 3 ![.leaf, .leaf, .leaf]], .node 15 5 ![.node 5 3 ![.leaf, .leaf, .leaf], .node 10 3 ![.leaf, .leaf, .leaf], .node 14 3 ![.leaf, .leaf, .leaf], .node 4 3 ![.leaf, .leaf, .leaf], .node 18 3 ![.leaf, .leaf, .leaf]], .node 16 5 ![.node 6 3 ![.leaf, .leaf, .leaf], .node 10 3 ![.leaf, .leaf, .leaf], .node 14 3 ![.leaf, .leaf, .leaf], .node 14 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf]], .node 26 5 ![.node 4 3 ![.leaf, .leaf, .leaf], .node 6 3 ![.leaf, .leaf, .leaf], .node 4 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf]], .node 26 5 ![.node 4 3 ![.leaf, .leaf, .leaf], .node 6 3 ![.leaf, .leaf, .leaf], .node 4 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf]]], .node 27 7 ![.node 21 5 ![.node 10 3 ![.leaf, .leaf, .leaf], .node 10 3 ![.leaf, .leaf, .leaf], .node 9 5 ![.leaf, .leaf, .leaf, .leaf, .leaf], .node 4 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf]], .node 28 5 ![.node 5 3 ![.leaf, .leaf, .leaf], .node 10 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf], .node 4 3 ![.leaf, .leaf, .leaf], .node 4 3 ![.leaf, .leaf, .leaf]], .node 29 5 ![.node 6 3 ![.leaf, .leaf, .leaf], .node 8 3 ![.leaf, .leaf, .leaf], .node 8 3 ![.leaf, .leaf, .leaf], .node 8 3 ![.leaf, .leaf, .leaf], .node 8 3 ![.leaf, .leaf, .leaf]], .node 30 5 ![.node 4 3 ![.leaf, .leaf, .leaf], .node 6 3 ![.leaf, .leaf, .leaf], .node 4 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf]], .node 30 5 ![.node 4 3 ![.leaf, .leaf, .leaf], .node 5 3 ![.leaf, .leaf, .leaf], .node 4 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf]], .node 29 5 ![.node 6 3 ![.leaf, .leaf, .leaf], .node 4 3 ![.leaf, .leaf, .leaf], .node 8 3 ![.leaf, .leaf, .leaf], .node 18 3 ![.leaf, .leaf, .leaf], .node 8 3 ![.leaf, .leaf, .leaf]], .node 31 5 ![.node 4 3 ![.leaf, .leaf, .leaf], .node 6 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf], .node 18 3 ![.leaf, .leaf, .leaf], .node 32 3 ![.leaf, .leaf, .leaf]]], .node 27 7 ![.node 12 5 ![.node 10 3 ![.leaf, .leaf, .leaf], .node 10 3 ![.leaf, .leaf, .leaf], .node 9 5 ![.leaf, .leaf, .leaf, .leaf, .leaf], .node 14 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf]], .node 15 5 ![.node 10 3 ![.leaf, .leaf, .leaf], .node 10 3 ![.leaf, .leaf, .leaf], .node 33 3 ![.leaf, .leaf, .leaf], .node 14 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf]], .node 34 5 ![.node 4 3 ![.leaf, .leaf, .leaf], .node 4 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf], .node 32 3 ![.leaf, .leaf, .leaf]], .node 35 5 ![.node 10 3 ![.leaf, .leaf, .leaf], .node 4 3 ![.leaf, .leaf, .leaf], .node 14 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf], .node 18 3 ![.leaf, .leaf, .leaf]], .node 35 5 ![.node 10 3 ![.leaf, .leaf, .leaf], .node 4 3 ![.leaf, .leaf, .leaf], .node 14 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf], .node 18 3 ![.leaf, .leaf, .leaf]], .node 31 5 ![.node 14 3 ![.leaf, .leaf, .leaf], .node 9 5 ![.leaf, .leaf, .leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf], .node 18 3 ![.leaf, .leaf, .leaf], .node 32 3 ![.leaf, .leaf, .leaf]], .node 25 5 ![.node 9 5 ![.leaf, .leaf, .leaf, .leaf, .leaf], .node 14 3 ![.leaf, .leaf, .leaf], .node 32 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf], .node 18 3 ![.leaf, .leaf, .leaf]]], .node 27 7 ![.node 12 5 ![.node 10 3 ![.leaf, .leaf, .leaf], .node 10 3 ![.leaf, .leaf, .leaf], .node 9 5 ![.leaf, .leaf, .leaf, .leaf, .leaf], .node 14 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf]], .node 15 5 ![.node 10 3 ![.leaf, .leaf, .leaf], .node 10 3 ![.leaf, .leaf, .leaf], .node 33 3 ![.leaf, .leaf, .leaf], .node 14 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf]], .node 34 5 ![.node 4 3 ![.leaf, .leaf, .leaf], .node 4 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf], .node 32 3 ![.leaf, .leaf, .leaf]], .node 35 5 ![.node 10 3 ![.leaf, .leaf, .leaf], .node 4 3 ![.leaf, .leaf, .leaf], .node 14 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf], .node 18 3 ![.leaf, .leaf, .leaf]], .node 35 5 ![.node 10 3 ![.leaf, .leaf, .leaf], .node 4 3 ![.leaf, .leaf, .leaf], .node 14 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf], .node 18 3 ![.leaf, .leaf, .leaf]], .node 31 5 ![.node 14 3 ![.leaf, .leaf, .leaf], .node 9 5 ![.leaf, .leaf, .leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf], .node 18 3 ![.leaf, .leaf, .leaf], .node 32 3 ![.leaf, .leaf, .leaf]], .node 25 5 ![.node 9 5 ![.leaf, .leaf, .leaf, .leaf, .leaf], .node 14 3 ![.leaf, .leaf, .leaf], .node 32 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf], .node 18 3 ![.leaf, .leaf, .leaf]]], .node 22 7 ![.node 19 5 ![.node 10 3 ![.leaf, .leaf, .leaf], .node 10 3 ![.leaf, .leaf, .leaf], .node 4 3 ![.leaf, .leaf, .leaf], .node 14 3 ![.leaf, .leaf, .leaf], .node 14 3 ![.leaf, .leaf, .leaf]], .node 7 5 ![.node 10 3 ![.leaf, .leaf, .leaf], .node 10 3 ![.leaf, .leaf, .leaf], .node 9 5 ![.leaf, .leaf, .leaf, .leaf, .leaf], .node 14 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf]], .node 35 5 ![.node 4 3 ![.leaf, .leaf, .leaf], .node 6 3 ![.leaf, .leaf, .leaf], .node 4 3 ![.leaf, .leaf, .leaf], .node 18 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf]], .node 28 5 ![.node 10 3 ![.leaf, .leaf, .leaf], .node 6 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf], .node 14 3 ![.leaf, .leaf, .leaf], .node 14 3 ![.leaf, .leaf, .leaf]], .node 28 5 ![.node 10 3 ![.leaf, .leaf, .leaf], .node 6 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf], .node 14 3 ![.leaf, .leaf, .leaf], .node 14 3 ![.leaf, .leaf, .leaf]], .node 35 5 ![.node 4 3 ![.leaf, .leaf, .leaf], .node 4 3 ![.leaf, .leaf, .leaf], .node 4 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf]], .node 30 5 ![.node 4 3 ![.leaf, .leaf, .leaf], .node 6 3 ![.leaf, .leaf, .leaf], .node 4 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf]]], .node 27 7 ![.node 19 5 ![.node 10 3 ![.leaf, .leaf, .leaf], .node 10 3 ![.leaf, .leaf, .leaf], .node 4 3 ![.leaf, .leaf, .leaf], .node 14 3 ![.leaf, .leaf, .leaf], .node 14 3 ![.leaf, .leaf, .leaf]], .node 36 5 ![.node 10 3 ![.leaf, .leaf, .leaf], .node 10 3 ![.leaf, .leaf, .leaf], .node 4 3 ![.leaf, .leaf, .leaf], .node 9 5 ![.leaf, .leaf, .leaf, .leaf, .leaf], .node 9 5 ![.leaf, .leaf, .leaf, .leaf, .leaf]], .node 35 5 ![.node 4 3 ![.leaf, .leaf, .leaf], .node 6 3 ![.leaf, .leaf, .leaf], .node 4 3 ![.leaf, .leaf, .leaf], .node 18 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf]], .node 28 5 ![.node 10 3 ![.leaf, .leaf, .leaf], .node 6 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf], .node 14 3 ![.leaf, .leaf, .leaf], .node 14 3 ![.leaf, .leaf, .leaf]], .node 28 5 ![.node 10 3 ![.leaf, .leaf, .leaf], .node 6 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf], .node 14 3 ![.leaf, .leaf, .leaf], .node 14 3 ![.leaf, .leaf, .leaf]], .node 30 5 ![.node 4 3 ![.leaf, .leaf, .leaf], .node 6 3 ![.leaf, .leaf, .leaf], .node 4 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf]], .node 35 5 ![.node 4 3 ![.leaf, .leaf, .leaf], .node 4 3 ![.leaf, .leaf, .leaf], .node 4 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf]]], .node 27 7 ![.node 23 5 ![.node 10 3 ![.leaf, .leaf, .leaf], .node 10 3 ![.leaf, .leaf, .leaf], .node 4 3 ![.leaf, .leaf, .leaf], .node 14 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf]], .node 19 5 ![.node 5 3 ![.leaf, .leaf, .leaf], .node 10 3 ![.leaf, .leaf, .leaf], .node 9 5 ![.leaf, .leaf, .leaf, .leaf, .leaf], .node 14 3 ![.leaf, .leaf, .leaf], .node 18 3 ![.leaf, .leaf, .leaf]], .node 25 5 ![.node 6 3 ![.leaf, .leaf, .leaf], .node 4 3 ![.leaf, .leaf, .leaf], .node 8 3 ![.leaf, .leaf, .leaf], .node 4 3 ![.leaf, .leaf, .leaf], .node 18 3 ![.leaf, .leaf, .leaf]], .node 15 5 ![.node 4 3 ![.leaf, .leaf, .leaf], .node 4 3 ![.leaf, .leaf, .leaf], .node 4 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf]], .node 16 5 ![.node 10 3 ![.leaf, .leaf, .leaf], .node 4 3 ![.leaf, .leaf, .leaf], .node 4 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf]], .node 25 5 ![.node 6 3 ![.leaf, .leaf, .leaf], .node 4 3 ![.leaf, .leaf, .leaf], .node 32 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf], .node 18 3 ![.leaf, .leaf, .leaf]], .node 26 5 ![.node 4 3 ![.leaf, .leaf, .leaf], .node 4 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf], .node 8 3 ![.leaf, .leaf, .leaf]]], .node 27 7 ![.node 23 5 ![.node 10 3 ![.leaf, .leaf, .leaf], .node 10 3 ![.leaf, .leaf, .leaf], .node 4 3 ![.leaf, .leaf, .leaf], .node 14 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf]], .node 19 5 ![.node 5 3 ![.leaf, .leaf, .leaf], .node 10 3 ![.leaf, .leaf, .leaf], .node 9 5 ![.leaf, .leaf, .leaf, .leaf, .leaf], .node 14 3 ![.leaf, .leaf, .leaf], .node 18 3 ![.leaf, .leaf, .leaf]], .node 25 5 ![.node 6 3 ![.leaf, .leaf, .leaf], .node 4 3 ![.leaf, .leaf, .leaf], .node 8 3 ![.leaf, .leaf, .leaf], .node 4 3 ![.leaf, .leaf, .leaf], .node 18 3 ![.leaf, .leaf, .leaf]], .node 15 5 ![.node 4 3 ![.leaf, .leaf, .leaf], .node 4 3 ![.leaf, .leaf, .leaf], .node 4 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf]], .node 16 5 ![.node 10 3 ![.leaf, .leaf, .leaf], .node 4 3 ![.leaf, .leaf, .leaf], .node 4 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf]], .node 25 5 ![.node 6 3 ![.leaf, .leaf, .leaf], .node 4 3 ![.leaf, .leaf, .leaf], .node 32 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf], .node 18 3 ![.leaf, .leaf, .leaf]], .node 26 5 ![.node 4 3 ![.leaf, .leaf, .leaf], .node 4 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf], .node 11 3 ![.leaf, .leaf, .leaf], .node 8 3 ![.leaf, .leaf, .leaf]]]]
 
 def policy : ShorTreeSubmission where
   bands := bands
   tree := tree
   wellFormed := by decide +kernel
 
-def phaseProductEntry : String := "89111286eea03260c2383e54229088d877d1d78a"
-
 def submittedPhaseLeaf : Shor.PhaseLeaf := .signedProduct
-
-def submittedDesign : Shor.SubmissionDesign := { readout := .semiclassical }
-
-def submittedComparator : Shor.ComparatorChoice := .hrsPPHybrid
-
-def submittedHybridStep3 : Shor.HybridStep3 := .flagCarry
-
-def submittedHybridApproxCT : Shor.HybridApproxCT := { wide := some 33, carry := some 33, accum := some 33, low := some 33 }
-
-def submittedFullRunDesign : Shor.FullRunDesign :=
-  { data := some ⟨.catalytic, .approximate ⟨188050233047022327466493808, 30, by decide, by decide, by decide⟩⟩,
-    work := some ⟨.catalytic, .approximate ⟨215944194942499009191240027, 30, by decide, by decide, by decide⟩⟩,
-    synthesis := some .mixedFallback }
 
 end TreePolicySubmission
